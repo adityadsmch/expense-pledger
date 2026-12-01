@@ -26,7 +26,7 @@
   --bg: #fff3df; --surface: #ffffff; --sunk: #fbead0; --line: #efdcbc;
   --fg: #0f2433; --muted: #3d5566; --brand: #2ec4bc; --brand-ink: #062d2a; --accent: #0b6f6a; --accent-ink: #ffffff;
   --accent-soft: #d4f3f1; --spend: #b3401f; --spend-soft: #ffe0d2; --earn: #0b6f6a; --earn-soft: #d9f4f2;
-  --left-soft: #dff0fb; --head-bg: #2ec4bc; --head-fg: #062d2a; --hi: #ff9f1c; --hi-ink: #2a1700; --warn: #8a5b06;
+  --left-soft: #dff0fb; --save-soft: #ffeccc; --save: #8a4b00; --head-bg: #2ec4bc; --head-fg: #062d2a; --hi: #ff9f1c; --hi-ink: #2a1700; --warn: #8a5b06;
   --backdrop: rgb(10 30 45 / 0.45); --shadow: 0 1px 2px rgb(15 50 80 / 0.05), 0 6px 20px rgb(15 50 80 / 0.08);
   --font-display: "Poppins", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -76,20 +76,46 @@ button { cursor: pointer; }
 .ghost:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 /* summary */
-.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1060px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .stat { padding: 16px 20px; display: grid; gap: 2px; min-width: 0; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .stat:nth-child(1) { background: var(--spend-soft); }
 .stat:nth-child(2) { background: var(--earn-soft); }
-.stat:nth-child(3) { background: var(--left-soft); }
+.stat:nth-child(3) { background: var(--save-soft); }
+.stat:nth-child(4) { background: var(--left-soft); }
 .stat .label { font-size: 0.9rem; color: var(--fg); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; background: var(--surface); padding: 3px 12px 3px 3px; border-radius: 999px; justify-self: start; width: fit-content; }
 .stat .label::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); flex: none;
   background-image: radial-gradient(circle, currentColor 0 4px, transparent 4.5px); }
 .stat:nth-child(1) .label::before { color: var(--spend); }
 .stat:nth-child(2) .label::before { color: var(--earn); }
-.stat:nth-child(3) .label::before { color: var(--accent); }
+.stat:nth-child(3) .label::before { color: var(--hi); }
+.stat:nth-child(4) .label::before { color: var(--accent); }
 .stat .value { font-size: 1.65rem; font-weight: 700; font-family: var(--font-display); overflow-wrap: anywhere; letter-spacing: -0.01em; }
 .stat .sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-.v-spend { color: var(--spend); } .v-earn { color: var(--earn); }
+.v-spend { color: var(--spend); } .v-earn { color: var(--earn); } .v-save { color: var(--save); }
+.brk { gap: 2px; }
+.brkrow { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.brkrow b { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+.brkrow.carry { color: var(--fg); }
+/* savings goals */
+.goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.goal { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 8px; background: var(--surface); min-width: 0; }
+.goal .gtop { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.goal .gname { font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goal .gamt { font-size: 1.2rem; font-weight: 700; font-family: var(--font-display); }
+.goal .gamt small { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-family: var(--font-body); }
+.gbar { height: 10px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
+.gbar i { display: block; height: 100%; border-radius: 999px; }
+.goal .gmeta { font-size: 0.8rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.goal .gacts { display: flex; gap: 6px; flex-wrap: wrap; }
+.goal .gacts button { font-size: 0.82rem; padding: 6px 12px; }
+.goal.done { border-color: var(--earn); }
+.goal.done .gmeta span:first-child { color: var(--earn); }
+.savehint { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.savehint b { color: var(--fg); }
+.mfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.minfo { font-size: 0.84rem; font-weight: 600; color: var(--muted); background: var(--sunk); border-radius: 12px; padding: 8px 12px; }
+@media (max-width: 420px) { .mfields { grid-template-columns: 1fr; } }
 .cmp { display: grid; gap: 4px; margin: 6px 0 2px; min-width: 0; }
 .pill { justify-self: start; font-size: 0.78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--surface); }
 .pill.good { color: var(--earn); } .pill.bad { color: var(--spend); } .pill.same { color: var(--muted); }
@@ -99,7 +125,8 @@ button { cursor: pointer; }
 .cmptrack i { display: block; height: 100%; border-radius: 999px; }
 .stat:nth-child(1) .cmprow.now i { background: var(--spend); }
 .stat:nth-child(2) .cmprow.now i { background: var(--earn); }
-.stat:nth-child(3) .cmprow.now i { background: var(--accent); }
+.stat:nth-child(3) .cmprow.now i { background: var(--hi); }
+.stat:nth-child(4) .cmprow.now i { background: var(--accent); }
 .cmprow.prev i { background: var(--muted); opacity: 0.45; }
 .cmpval { font-weight: 700; color: var(--fg); }
 .cmprow.prev .cmpval { color: var(--muted); }
@@ -314,7 +341,8 @@ h1 { color: var(--accent); }
   <section class="summary" aria-label="Period summary">
     <div class="stat"><span class="label">Spent</span><span class="value num v-spend" id="sSpent">0</span><div class="cmp" id="cSpent"></div><span class="sub" id="sSpentSub">&nbsp;</span></div>
     <div class="stat"><span class="label">Income</span><span class="value num v-earn" id="sIncome">0</span><div class="cmp" id="cIncome"></div><span class="sub" id="sIncomeSub">&nbsp;</span></div>
-    <div class="stat"><span class="label">Left over</span><span class="value num" id="sLeft">0</span><div class="cmp" id="cLeft"></div><span class="sub" id="sLeftSub">&nbsp;</span></div>
+    <div class="stat"><span class="label">Saved</span><span class="value num v-save" id="sSaved">0</span><div class="cmp" id="cSaved"></div><span class="sub" id="sSavedSub">&nbsp;</span></div>
+    <div class="stat"><span class="label">Balance</span><span class="value num" id="sLeft">0</span><div class="cmp brk" id="cLeft"></div><span class="sub" id="sLeftSub">&nbsp;</span></div>
   </section>
 
   <form class="add" id="addForm" autocomplete="off">
@@ -347,6 +375,15 @@ h1 { color: var(--accent); }
     </div>
     <p class="formmsg" id="formMsg" role="status"></p>
   </form>
+
+  <section class="panel" aria-labelledby="goalsTitle">
+    <div class="panelhead">
+      <h2 id="goalsTitle">Savings goals</h2>
+      <button type="button" class="small-primary" id="newGoal">+ New goal</button>
+    </div>
+    <p class="savehint" id="saveHint"></p>
+    <div class="goals" id="goals"></div>
+  </section>
 
   <div class="pies">
     <section class="panel" aria-labelledby="pieExpTitle">
@@ -445,6 +482,73 @@ h1 { color: var(--accent); }
   </div>
 </div>
 
+<div class="modal" id="goalModal" hidden>
+  <form class="sheet" id="goalForm" role="dialog" aria-modal="true" aria-labelledby="goalTitle" autocomplete="off" novalidate>
+    <div class="panelhead">
+      <h2 id="goalTitle">New savings goal</h2>
+      <button type="button" class="iconbtn closex" id="gClose" aria-label="Close">✕</button>
+    </div>
+    <div class="mfields">
+      <div class="field efull">
+        <label for="gName">Goal name</label>
+        <input id="gName" maxlength="40" placeholder="e.g. Emergency fund">
+      </div>
+      <div class="field">
+        <label for="gTarget">Target amount</label>
+        <div class="amount-wrap"><span class="cursym">₹</span><input id="gTarget" inputmode="decimal" placeholder="50000"></div>
+      </div>
+      <div class="field">
+        <label for="gColor">Colour</label>
+        <input type="color" id="gColor" class="swatch">
+      </div>
+    </div>
+    <p class="formmsg" id="gMsg" role="status"></p>
+    <div class="efoot">
+      <button type="button" class="linkbtn danger-link" id="gDelete">Delete goal</button>
+      <span class="headbtns">
+        <button type="button" class="ghost" id="gCancel">Cancel</button>
+        <button type="submit" class="small-primary" id="gSave">Create goal</button>
+      </span>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="moneyModal" hidden>
+  <form class="sheet" id="moneyForm" role="dialog" aria-modal="true" aria-labelledby="moneyTitle" autocomplete="off" novalidate>
+    <div class="panelhead">
+      <h2 id="moneyTitle">Add to savings</h2>
+      <button type="button" class="iconbtn closex" id="mClose" aria-label="Close">✕</button>
+    </div>
+    <div class="kind" role="group" aria-label="Direction">
+      <button type="button" id="mIn" aria-pressed="true">Add money</button>
+      <button type="button" id="mOut" aria-pressed="false">Take out</button>
+    </div>
+    <p class="minfo" id="mInfo"></p>
+    <div class="mfields">
+      <div class="field">
+        <label for="mAmount">Amount</label>
+        <div class="amount-wrap"><span class="cursym">₹</span><input id="mAmount" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <div class="field">
+        <label for="mDate">Date</label>
+        <input id="mDate" type="date">
+      </div>
+      <div class="field efull">
+        <label for="mNote">Note (optional)</label>
+        <input id="mNote" maxlength="120" placeholder="e.g. Monthly saving">
+      </div>
+    </div>
+    <p class="formmsg" id="mMsg" role="status"></p>
+    <div class="efoot">
+      <button type="button" class="linkbtn danger-link" id="mDelete">Delete this entry</button>
+      <span class="headbtns">
+        <button type="button" class="ghost" id="mCancel">Cancel</button>
+        <button type="submit" class="small-primary" id="mSave">Save</button>
+      </span>
+    </div>
+  </form>
+</div>
+
 <script>
 (() => {
   const DEFAULT_EXPENSE = [
@@ -477,7 +581,7 @@ h1 { color: var(--accent); }
   const $ = id => document.getElementById(id);
   const state = {
     entries: [],          // {id, type, amount, cat, note, date, example?}
-    settings: { currency: "INR", budgets: {}, categories: { expense: DEFAULT_EXPENSE, income: DEFAULT_INCOME } },
+    settings: { currency: "INR", budgets: {}, goals: [], categories: { expense: DEFAULT_EXPENSE, income: DEFAULT_INCOME } },
     kind: "expense",
     period: "month",
     anchor: todayStr(),
@@ -490,6 +594,14 @@ h1 { color: var(--accent); }
   const cats = type => state.settings.categories[type];
   const allCats = () => [...cats("expense"), ...cats("income")];
   const catById = id => allCats().find(c => c.id === id) || { id, name: "Uncategorized", color: "#a3adc2" };
+  /* Savings: entries of type "save" move money from your balance into a goal, "withdraw" moves it back. */
+  const goals = () => state.settings.goals || [];
+  const goalById = id => goals().find(g => g.id === id) || { id, name: "Savings", color: "#a3adc2", target: 0 };
+  const isSaving = e => e.type === "save" || e.type === "withdraw";
+  // How an entry changes your available balance.
+  const flow = e => e.type === "income" || e.type === "withdraw" ? e.amount : -e.amount;
+  const goalSaved = id => state.entries.filter(e => isSaving(e) && e.goal === id).reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0);
+  const balanceBefore = date => state.entries.filter(e => e.date && e.date < date).reduce((t, e) => t + flow(e), 0);
   let store = null; // adapter
 
   function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
@@ -563,6 +675,7 @@ h1 { color: var(--accent); }
       state.settings = {
         currency: settings.currency || "INR",
         budgets: { ...(settings.budgets || {}) },
+        goals: Array.isArray(settings.goals) ? settings.goals.filter(g => g && g.id && g.name) : [],
         categories: {
           expense: Array.isArray(c.expense) && c.expense.length ? refresh(c.expense) : DEFAULT_EXPENSE,
           income: Array.isArray(c.income) && c.income.length ? refresh(c.income) : DEFAULT_INCOME,
@@ -672,23 +785,35 @@ h1 { color: var(--accent); }
 
     const prevIncome = state.entries.filter(e => e.type === "income" && inRange(e, prevRange)).reduce((s, e) => s + e.amount, 0);
     const prevHas = state.entries.some(e => inRange(e, prevRange));
-    const left = income - spent, prevLeft = prevIncome - prevSpent;
+    const netSaved = list => list.filter(isSaving).reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0);
+    const saved = netSaved(inMonth), prevSaved = netSaved(state.entries.filter(e => inRange(e, prevRange)));
+    // Carry forward: everything before this period that wasn't spent or put into savings.
+    const carried = balanceBefore(range.start);
+    const balance = carried + income - spent - saved;
+    const labels = { now: range.short, prev: rangeFor(state.period, shiftAnchor(state.period, state.anchor, -1)).short };
     $("sSpent").textContent = fmt(spent);
     $("sIncome").textContent = fmt(income);
-    $("sLeft").textContent = fmt(left);
-    $("sLeft").className = "value num " + (left < 0 ? "v-spend" : "");
-    const labels = { now: range.short, prev: rangeFor(state.period, shiftAnchor(state.period, state.anchor, -1)).short };
+    $("sSaved").textContent = fmt(saved);
+    $("sLeft").textContent = fmt(balance);
+    $("sLeft").className = "value num " + (balance < 0 ? "v-spend" : "");
     renderCompare($("cSpent"), spent, prevSpent, prevHas, labels, "lower");
     renderCompare($("cIncome"), income, prevIncome, prevHas, labels, "higher");
-    renderCompare($("cLeft"), left, prevLeft, prevHas, labels, "higher");
+    renderCompare($("cSaved"), saved, prevSaved, prevHas, labels, "higher");
+    const brk = (label, v, cls = "") => { const r = el("div", { className: "brkrow " + cls }); r.append(el("span", { textContent: label }), el("b", { textContent: v })); return r; };
+    $("cLeft").replaceChildren(
+      brk(carried < 0 ? `Short from ${labels.prev}` : `Brought from ${labels.prev}`, (carried < 0 ? "−" : "") + fmt(Math.abs(carried)), "carry"),
+      brk("+ Income", fmt(income)), brk("− Spent", fmt(spent)), brk(saved < 0 ? "+ Taken from savings" : "− To savings", fmt(Math.abs(saved))));
     const nIn = inMonth.filter(e => e.type === "income").length, nEx = inMonth.filter(e => e.type === "expense").length;
     $("sSpentSub").textContent = nEx + (nEx === 1 ? " expense" : " expenses");
     $("sIncomeSub").textContent = nIn + (nIn === 1 ? " income entry" : " income entries");
-    $("sLeftSub").textContent = income > 0 ? `Saved ${Math.max(0, Math.round(left / income * 100))}% of income` : "Add income to see savings rate";
+    const totalSaved = goals().reduce((t, g) => t + goalSaved(g.id), 0);
+    $("sSavedSub").textContent = "Total in savings: " + fmt(totalSaved);
+    $("sLeftSub").textContent = balance < 0 ? "Overspent: this shortfall carries into next " + PERIOD_WORD[state.period] : "Carries into next " + PERIOD_WORD[state.period];
 
     renderPie($("pieExpense"), $("pieExpNote"), inMonth, "expense");
     renderPie($("pieIncome"), $("pieIncNote"), inMonth, "income");
     renderList(inMonth);
+    renderSavings();
     renderEntryModal();
     $("catEditor").hidden = !state.managing;
     document.body.style.overflow = state.managing ? "hidden" : "";
@@ -723,6 +848,7 @@ h1 { color: var(--accent); }
   /* Edit an existing entry in a popup. Inputs are filled once on open so a background refresh never wipes what you type. */
   const ed = { entry: null, type: "expense", cat: null, armed: false };
   function openEntry(e) {
+    if (isSaving(e)) { openMoney(e.goal, e.type === "save" ? "in" : "out", e); return; }
     ed.entry = e; ed.type = e.type; ed.cat = e.cat; ed.armed = false;
     $("eAmount").value = String(e.amount); $("eDate").value = e.date; $("eNote").value = e.note || "";
     $("eCurSym").textContent = symbol(); $("eMsg").textContent = "";
@@ -974,20 +1100,21 @@ h1 { color: var(--accent); }
       const head = document.createElement("div"); head.className = "dayhead";
       const [y, m, d] = date.split("-").map(Number);
       const l = document.createElement("span"); l.textContent = new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
-      const net = es.reduce((s, e) => s + (e.type === "expense" ? -e.amount : e.amount), 0);
+      const net = es.reduce((s, e) => s + flow(e), 0);
       const r = document.createElement("span"); r.className = "num"; r.textContent = (net > 0 ? "+" : "") + fmt(net);
       head.append(l, r); day.append(head);
       es.forEach(e => {
-        const c = catById(e.cat);
+        const g = isSaving(e) ? goalById(e.goal) : null;
+        const c = g ? { name: (e.type === "save" ? "To savings · " : "From savings · ") + g.name, color: g.color } : catById(e.cat);
         const row = document.createElement("div"); row.className = "entry"; row.dataset.id = e.id;
         const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = c.color;
         const what = document.createElement("div"); what.className = "what";
-        const b = document.createElement("b"); b.textContent = e.note || c.name;
+        const b = document.createElement("b"); b.textContent = e.note || (g ? g.name : c.name);
         const s = document.createElement("small"); s.textContent = c.name;
         if (e.example) { const ch = document.createElement("span"); ch.className = "chip"; ch.textContent = "example"; s.append(ch); }
         what.append(b, s);
-        const amt = document.createElement("span"); amt.className = "amt num " + (e.type === "expense" ? "v-spend" : "v-earn");
-        amt.textContent = (e.type === "expense" ? "−" : "+") + fmt(e.amount);
+        const amt = document.createElement("span"); amt.className = "amt num " + (g ? "v-save" : e.type === "expense" ? "v-spend" : "v-earn");
+        amt.textContent = (flow(e) < 0 ? "−" : "+") + fmt(e.amount);
         const del = document.createElement("button"); del.type = "button"; del.className = "del";
         const confirming = state.pendingDelete === e.id;
         del.textContent = confirming ? "Delete?" : "✕"; if (confirming) del.classList.add("confirm");
@@ -1091,7 +1218,7 @@ h1 { color: var(--accent); }
     const url = URL.createObjectURL(blob);
     const a = Object.assign(document.createElement("a"), { href: url, download: name });
     document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setTimeout(() => URL.revokeObjectURL(url), 60000); // long enough for a Save dialog
     return true;
   }
   function openBackup() { $("bMsg").textContent = ""; $("bMsg").className = "formmsg"; $("bConfirm").hidden = true; $("backupModal").hidden = false; document.body.style.overflow = "hidden"; }
@@ -1112,7 +1239,7 @@ h1 { color: var(--accent); }
     const q = v => { const t = String(v ?? ""); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const rows = [["Date", "Type", "Category", "Note", "Amount", "Currency"]];
     [...state.entries].sort((a, b) => a.date.localeCompare(b.date))
-      .forEach(e => rows.push([e.date, e.type, catById(e.cat).name, e.note || "", e.amount.toFixed(2), state.settings.currency]));
+      .forEach(e => rows.push([e.date, e.type === "save" ? "to savings" : e.type === "withdraw" ? "from savings" : e.type, isSaving(e) ? goalById(e.goal).name : catById(e.cat).name, e.note || "", e.amount.toFixed(2), state.settings.currency]));
     if (await offerFile(`pocket-ledger-${stamp()}.csv`, "text/csv", rows.map(r => r.map(q).join(",")).join("\n")))
       okMsg(`Spreadsheet ready: ${plural(rows.length - 1)}.`);
   });
@@ -1124,8 +1251,8 @@ h1 { color: var(--accent); }
       if (!d || typeof d !== "object" || typeof d.entries !== "object" || Array.isArray(d.entries)) throw new Error("shape");
       const entries = {};
       for (const [id, e] of Object.entries(d.entries)) {
-        if (!e || typeof e !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !(Number(e.amount) > 0) || !["expense", "income"].includes(e.type)) continue;
-        entries[String(id)] = { id: String(id), type: e.type, amount: Number(e.amount), cat: String(e.cat || ""), note: String(e.note || "").slice(0, 120), date: e.date, created: Number(e.created) || Date.now(), ...(e.example ? { example: true } : {}) };
+        if (!e || typeof e !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !(Number(e.amount) > 0) || !["expense", "income", "save", "withdraw"].includes(e.type)) continue;
+        entries[String(id)] = { id: String(id), type: e.type, amount: Number(e.amount), cat: String(e.cat || ""), note: String(e.note || "").slice(0, 120), date: e.date, created: Number(e.created) || Date.now(), ...(e.goal ? { goal: String(e.goal) } : {}), ...(e.example ? { example: true } : {}) };
       }
       pendingRestore = { entries, settings: d.settings && typeof d.settings === "object" ? d.settings : null };
       $("bConfirmText").textContent = `Replace everything on this device with ${plural(Object.keys(entries).length)} from "${f.name}"?`;
@@ -1142,6 +1269,150 @@ h1 { color: var(--accent); }
     const n = Object.keys(pendingRestore.entries).length;
     pendingRestore = null; $("bConfirm").hidden = true; $("bFile").value = "";
     okMsg(`Restored ${plural(n)}.`);
+  });
+
+  /* ---------- savings goals ---------- */
+  function renderSavings() {
+    const today = todayStr();
+    const avail = state.entries.filter(e => e.date && e.date <= today).reduce((t, e) => t + flow(e), 0);
+    const hint = $("saveHint"); hint.replaceChildren();
+    hint.append("Money available today: ", el("b", { className: "num", textContent: fmt(avail) }),
+      goals().length ? ". Move some into a goal with Add money." : ". Create a goal to start setting money aside.");
+    const box = $("goals");
+    if (!goals().length) {
+      const d = el("div", { className: "empty" });
+      d.append(el("strong", { textContent: "No savings goals yet" }), el("span", { textContent: "Try an emergency fund, a trip or a new phone. Money you put in a goal is kept out of your spending balance." }));
+      box.replaceChildren(d); return;
+    }
+    box.replaceChildren(...goals().map(g => {
+      const have = goalSaved(g.id), target = Number(g.target) || 0;
+      const pct = target ? Math.min(100, Math.max(0, have / target * 100)) : 0;
+      const card = el("div", { className: "goal" + (target && have >= target ? " done" : "") });
+      const top = el("div", { className: "gtop" });
+      top.append(el("span", { className: "dot", style: "background:" + g.color }), el("span", { className: "gname", textContent: g.name }));
+      const edit = el("button", { type: "button", className: "linkbtn", textContent: "Edit" });
+      edit.setAttribute("aria-label", "Edit goal " + g.name);
+      edit.addEventListener("click", () => openGoal(g));
+      top.append(edit);
+      const amtEl = el("div", { className: "gamt num" });
+      amtEl.append(fmt(have), el("small", { textContent: target ? " of " + fmt(target) : "" }));
+      const bar = el("div", { className: "gbar" }); bar.append(el("i", { style: `width:${pct}%;background:${g.color}` }));
+      bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuenow", Math.round(pct)); bar.setAttribute("aria-valuemin", 0); bar.setAttribute("aria-valuemax", 100);
+      const meta = el("div", { className: "gmeta" });
+      meta.append(el("span", { textContent: target ? (have >= target ? "Goal reached!" : Math.round(pct) + "% saved") : "No target set" }),
+        el("span", { className: "num", textContent: target && have < target ? fmt(target - have) + " to go" : "" }));
+      const acts = el("div", { className: "gacts" });
+      const add = el("button", { type: "button", className: "small-primary", textContent: "Add money" });
+      add.addEventListener("click", () => openMoney(g.id, "in"));
+      const out = el("button", { type: "button", className: "ghost", textContent: "Take out" });
+      out.disabled = have <= 0;
+      out.addEventListener("click", () => openMoney(g.id, "out"));
+      acts.append(add, out);
+      card.append(top, amtEl, bar, meta, acts);
+      return card;
+    }));
+  }
+
+  const showModal = id => { $(id).hidden = false; document.body.style.overflow = "hidden"; };
+  const hideModal = id => { $(id).hidden = true; document.body.style.overflow = ""; };
+  document.querySelectorAll(".cursym").forEach(n => n.textContent = symbol());
+
+  // Goal create / edit
+  const gs = { goal: null, armed: false };
+  function openGoal(goal) {
+    gs.goal = goal || null; gs.armed = false;
+    const used = new Set(goals().map(g => g.color));
+    $("goalTitle").textContent = goal ? "Edit goal" : "New savings goal";
+    $("gSave").textContent = goal ? "Save changes" : "Create goal";
+    $("gName").value = goal?.name || "";
+    $("gTarget").value = goal?.target ? String(goal.target) : "";
+    $("gColor").value = goal?.color || PALETTE.find(c => !used.has(c)) || PALETTE[0];
+    $("gDelete").hidden = !goal; $("gDelete").textContent = "Delete goal"; $("gDelete").classList.remove("armed");
+    $("gMsg").textContent = "";
+    document.querySelectorAll(".cursym").forEach(n => n.textContent = symbol());
+    showModal("goalModal"); $("gName").focus();
+  }
+  const closeGoal = () => hideModal("goalModal");
+  $("newGoal").addEventListener("click", () => openGoal(null));
+  $("gClose").addEventListener("click", closeGoal);
+  $("gCancel").addEventListener("click", closeGoal);
+  $("goalModal").addEventListener("click", ev => { if (ev.target === $("goalModal")) closeGoal(); });
+  $("goalForm").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const name = $("gName").value.trim();
+    if (!name) { $("gMsg").textContent = "Give your goal a name."; $("gName").focus(); return; }
+    if (goals().some(g => g.id !== gs.goal?.id && g.name.toLowerCase() === name.toLowerCase())) { $("gMsg").textContent = "You already have a goal with that name."; return; }
+    const tRaw = $("gTarget").value.replace(/,/g, "").trim();
+    const target = tRaw ? parseFloat(tRaw) : 0;
+    if (tRaw && !(target > 0)) { $("gMsg").textContent = "Enter a target above zero, or leave it empty."; $("gTarget").focus(); return; }
+    const goal = { id: gs.goal?.id || "g_" + uid(), name, target: Math.round(target * 100) / 100, color: $("gColor").value };
+    const list = gs.goal ? goals().map(g => g.id === goal.id ? goal : g) : [...goals(), goal];
+    state.settings = { ...state.settings, goals: list };
+    closeGoal(); saveSettings();
+  });
+  $("gDelete").addEventListener("click", async () => {
+    const g = gs.goal; if (!g) return;
+    const have = goalSaved(g.id);
+    if (!gs.armed) {
+      gs.armed = true; $("gDelete").classList.add("armed");
+      $("gDelete").textContent = have > 0 ? `Tap again: ${fmt(have)} goes back to your balance` : "Tap again to delete";
+      return;
+    }
+    for (const e of state.entries.filter(e => isSaving(e) && e.goal === g.id)) { try { await store.remove(e.id); } catch {} }
+    state.settings = { ...state.settings, goals: goals().filter(x => x.id !== g.id) };
+    closeGoal(); saveSettings();
+  });
+
+  // Add money / take out (also used to edit an existing savings entry)
+  const ms = { goal: null, dir: "in", entry: null, armed: false };
+  function renderMoney() {
+    const g = goalById(ms.goal), have = goalSaved(ms.goal) - (ms.entry ? (ms.entry.type === "save" ? ms.entry.amount : -ms.entry.amount) : 0);
+    $("mIn").setAttribute("aria-pressed", ms.dir === "in"); $("mOut").setAttribute("aria-pressed", ms.dir === "out");
+    $("moneyTitle").textContent = (ms.entry ? "Edit: " : "") + (ms.dir === "in" ? "Add to " : "Take out of ") + g.name;
+    const today = todayStr();
+    const avail = state.entries.filter(e => e.date && e.date <= today && e.id !== ms.entry?.id).reduce((t, e) => t + flow(e), 0);
+    $("mInfo").textContent = ms.dir === "in" ? `Available to save: ${fmt(avail)} · In this goal: ${fmt(have)}` : `In this goal: ${fmt(have)}. Taking money out adds it back to your balance.`;
+    $("mDelete").hidden = !ms.entry;
+    $("mDelete").textContent = ms.armed ? "Tap again to delete" : "Delete this entry"; $("mDelete").classList.toggle("armed", ms.armed);
+    $("mSave").textContent = ms.entry ? "Save changes" : ms.dir === "in" ? "Add money" : "Take out";
+    return have;
+  }
+  function openMoney(goalId, dir, entry) {
+    Object.assign(ms, { goal: goalId, dir, entry: entry || null, armed: false });
+    $("mAmount").value = entry ? String(entry.amount) : "";
+    $("mDate").value = entry?.date || todayStr();
+    $("mNote").value = entry?.note || "";
+    $("mMsg").textContent = "";
+    document.querySelectorAll(".cursym").forEach(n => n.textContent = symbol());
+    renderMoney(); showModal("moneyModal"); $("mAmount").focus();
+  }
+  const closeMoney = () => hideModal("moneyModal");
+  $("mIn").addEventListener("click", () => { ms.dir = "in"; renderMoney(); });
+  $("mOut").addEventListener("click", () => { ms.dir = "out"; renderMoney(); });
+  $("mClose").addEventListener("click", closeMoney);
+  $("mCancel").addEventListener("click", closeMoney);
+  $("moneyModal").addEventListener("click", ev => { if (ev.target === $("moneyModal")) closeMoney(); });
+  $("moneyForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const amount = parseFloat($("mAmount").value.replace(/,/g, ""));
+    if (!(amount > 0)) { $("mMsg").textContent = "Enter an amount greater than zero."; $("mAmount").focus(); return; }
+    const date = $("mDate").value;
+    if (!date) { $("mMsg").textContent = "Pick a date."; return; }
+    const have = renderMoney();
+    if (ms.dir === "out" && amount > have + 0.001) { $("mMsg").textContent = `This goal only has ${fmt(have)}.`; $("mAmount").focus(); return; }
+    const entry = { ...(ms.entry || { id: uid(), created: Date.now() }), type: ms.dir === "in" ? "save" : "withdraw",
+      amount: Math.round(amount * 100) / 100, goal: ms.goal, cat: "", note: $("mNote").value.trim(), date };
+    try { await store.put(entry); closeMoney(); }
+    catch { $("mMsg").textContent = "Couldn't save that. Try again."; }
+  });
+  $("mDelete").addEventListener("click", async () => {
+    if (!ms.entry) return;
+    if (!ms.armed) { ms.armed = true; renderMoney(); return; }
+    try { await store.remove(ms.entry.id); closeMoney(); } catch { $("mMsg").textContent = "Couldn't delete that. Try again."; }
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape") return;
+    if (!$("moneyModal").hidden) closeMoney(); else if (!$("goalModal").hidden) closeGoal();
   });
 
   init();

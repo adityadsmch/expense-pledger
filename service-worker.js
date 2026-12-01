@@ -1,10 +1,10 @@
 /* Pocket Ledger service worker: makes the app open and work with no internet.
    Bump VERSION whenever you change index.html (or any file below) so phones pick up the update. */
-const VERSION = "pocket-ledger-v1";
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
+const VERSION = "pocket-ledger-v3";
+// The app itself: must be saved for offline use.
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest"];
+// Icons: saved when present, but a missing icon never stops the app working offline.
+const OPTIONAL = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -14,7 +14,11 @@ const APP_SHELL = [
 const FONT_CACHE = "pocket-ledger-fonts";
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(VERSION)
+      .then(cache => cache.addAll(APP_SHELL).then(() => Promise.allSettled(OPTIONAL.map(u => cache.add(u)))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", event => {

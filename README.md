@@ -52,6 +52,25 @@ iPhone only installs web apps from an **https** address, so the folder needs to 
 3. Tap **Add to Home Screen**, then **Add**.
 4. Open **Pocket Ledger** from your home screen. It runs full screen like a normal app, and works without internet after this first open.
 
+## Mac app
+
+The `mac-app` folder has a native Mac version: **Pocket Ledger.app**.
+
+- **Install:** drag `mac-app/Pocket Ledger.app` into your **Applications** folder, then open it (or drag it to the Dock).
+- **Works offline.** Everything is built in. (With internet it uses the Poppins and Inter fonts; offline it falls back to the Mac's system font.)
+- **Your entries** are saved in `~/Library/Application Support/Pocket Ledger/ledger.json` and kept when you update the app.
+- **Backup:** "Save backup file" and "Export spreadsheet" open the normal Mac Save dialog. "Restore from backup" opens the normal Open dialog.
+- **Shortcuts:** ⌘Q quit, ⌘W close, ⌘+ / ⌘− / ⌘0 zoom, ⌃⌘F full screen, and ⌘C / ⌘V in text boxes.
+- The Mac and iPhone keep separate data. Move entries between them with **Backup → Save backup file** on one and **Restore from backup** on the other.
+
+**Rebuilding after you change `index.html`** (needs Xcode, which is already on this Mac):
+
+```bash
+cd "expense manager/mac-app" && ./build.sh
+```
+
+Then copy the new `Pocket Ledger.app` into Applications again, replacing the old one. Your entries stay.
+
 ## Try it on your computer first
 
 ```bash
