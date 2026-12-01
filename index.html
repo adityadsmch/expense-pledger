@@ -114,6 +114,68 @@ button { cursor: pointer; }
 .savehint { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .savehint b { color: var(--fg); }
 .mfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.v-debt { color: #6a3fc0; }
+/* lent & borrowed */
+.dtotals { display: flex; gap: 8px; flex-wrap: wrap; }
+.dchip { font-size: 0.88rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+.dchip.in { background: var(--earn-soft); color: var(--earn); }
+.dchip.out { background: var(--spend-soft); color: var(--spend); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; align-items: start; }
+.person { border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 10px; min-width: 0; background: var(--surface); }
+.person.settled { opacity: 0.85; }
+.ptop { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--hi); color: var(--hi-ink); font-weight: 700; flex: none; }
+.pwho { flex: 1; min-width: 0; display: grid; }
+.pwho b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pwho small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+.pamt { text-align: right; font-weight: 700; font-size: 1.05rem; display: grid; }
+.pamt small { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.phist summary, .settledlist > summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+.settledlist { grid-column: 1 / -1; display: grid; gap: 10px; }
+.settledlist[open] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.settledlist > summary { grid-column: 1 / -1; }
+.hrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; width: 100%; text-align: left; border: 0; background: var(--bg); border-radius: 10px; padding: 6px 10px; margin-top: 4px; font-size: 0.82rem; }
+.hrow span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrow:hover { background: var(--sunk); }
+.dkinds { flex-wrap: wrap; width: auto; max-width: 100%; border-radius: 18px; }
+/* insights */
+.tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tip { padding: 9px 12px 9px 38px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; position: relative; background: var(--bg); }
+.tip::before { position: absolute; left: 10px; top: 8px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; }
+.tip.good { background: var(--earn-soft); } .tip.good::before { content: "✓"; background: var(--earn); color: #fff; }
+.tip.bad { background: var(--spend-soft); } .tip.bad::before { content: "!"; background: var(--spend); color: #fff; }
+.tip.info::before { content: "i"; background: var(--head-bg); color: var(--head-fg); }
+.trendhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.subh { margin: 0; font-size: 0.95rem; font-weight: 700; font-family: var(--font-display); }
+.tlegend { display: inline-flex; gap: 6px; align-items: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+.lg { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.lg.round { border-radius: 50%; }
+.lg.in { background: var(--brand); } .lg.out { background: var(--spend); } .lg.save { background: var(--hi); }
+.trendwrap { overflow-x: auto; }
+.trendsvg { width: 100%; height: auto; display: block; min-width: 300px; }
+.trendsvg .grid { stroke: var(--line); stroke-width: 1; }
+.trendsvg .axis { fill: var(--muted); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+.trendsvg .curlabel { fill: var(--fg); font-weight: 800; }
+.trendsvg .hit { fill: transparent; }
+.trendsvg .tgroup { cursor: pointer; outline: none; }
+.trendsvg .tgroup:hover .hit, .trendsvg .tgroup.on .hit, .trendsvg .tgroup:focus-visible .hit { fill: var(--sunk); }
+.trendsvg .tgroup.cur .hit { fill: color-mix(in srgb, var(--hi) 14%, transparent); }
+.trendsvg .b-in { fill: var(--brand); } .trendsvg .b-out { fill: var(--spend); } .trendsvg .b-save { fill: var(--hi); }
+/* calendar */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cwd { text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+.cday { position: relative; min-height: 58px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; text-align: left; min-width: 0; color: var(--fg); }
+.cday.blank { border: 0; background: transparent; }
+.cday.future { opacity: 0.55; }
+.cday.today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.cday .cnum { font-size: 0.8rem; font-weight: 700; }
+.cday .camt { font-size: 0.72rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cday.hot { color: #fff; }
+.cday .cinc { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1.5px var(--surface); }
+.cday:hover { border-color: var(--accent); }
+@media (max-width: 480px) { .cal { gap: 3px; } .cday { min-height: 46px; padding: 4px; border-radius: 9px; } .cday .camt { font-size: 0.62rem; } }
+.day.flash .dayhead { animation: flash 1.4s ease-out; }
+@keyframes flash { 0%, 40% { background: var(--hi); color: var(--hi-ink); } }
 .minfo { font-size: 0.84rem; font-weight: 600; color: var(--muted); background: var(--sunk); border-radius: 12px; padding: 8px 12px; }
 @media (max-width: 420px) { .mfields { grid-template-columns: 1fr; } }
 .cmp { display: grid; gap: 4px; margin: 6px 0 2px; min-width: 0; }
@@ -385,6 +447,18 @@ h1 { color: var(--accent); }
     <div class="goals" id="goals"></div>
   </section>
 
+  <section class="panel" aria-labelledby="debtTitleH">
+    <div class="panelhead">
+      <h2 id="debtTitleH">Lent &amp; borrowed</h2>
+      <span class="headbtns">
+        <button type="button" class="small-primary" id="newLent">+ I lent</button>
+        <button type="button" class="ghost" id="newBorrowed">+ I borrowed</button>
+      </span>
+    </div>
+    <div class="dtotals" id="debtTotals"></div>
+    <div class="people" id="debts"></div>
+  </section>
+
   <div class="pies">
     <section class="panel" aria-labelledby="pieExpTitle">
       <div class="panelhead"><h2 id="pieExpTitle">Expenses by category</h2><span class="note" id="pieExpNote"></span></div>
@@ -395,6 +469,23 @@ h1 { color: var(--accent); }
       <div class="pie" id="pieIncome"></div>
     </section>
   </div>
+
+  <section class="panel" aria-labelledby="insTitle">
+    <div class="panelhead"><h2 id="insTitle">Insights</h2></div>
+    <ul class="tips" id="tips"></ul>
+    <div class="trendhead">
+      <h3 class="subh" id="trendTitle">Last 12 months</h3>
+      <span class="tlegend"><i class="lg in"></i>Income <i class="lg out"></i>Spent <i class="lg save"></i>Saved</span>
+    </div>
+    <div class="trendwrap" id="trendChart"></div>
+    <p class="note" id="trendInfo"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="calTitle">
+    <div class="panelhead"><h2 id="calTitle">Calendar</h2><span class="tlegend"><i class="lg out"></i>More spending = darker · <i class="lg in round"></i>income</span></div>
+    <div class="cal" id="calGrid"></div>
+    <p class="note" id="calInfo"></p>
+  </section>
 
   <div class="main">
     <section class="panel" aria-labelledby="listTitle">
@@ -549,6 +640,49 @@ h1 { color: var(--accent); }
   </form>
 </div>
 
+<div class="modal" id="debtModal" hidden>
+  <form class="sheet" id="debtForm" role="dialog" aria-modal="true" aria-labelledby="debtTitle" autocomplete="off" novalidate>
+    <div class="panelhead">
+      <h2 id="debtTitle">I lent money</h2>
+      <button type="button" class="iconbtn closex" id="dClose" aria-label="Close">✕</button>
+    </div>
+    <div class="kind dkinds" role="group" aria-label="What happened">
+      <button type="button" id="dLent" aria-pressed="true">I lent</button>
+      <button type="button" id="dBorrowed" aria-pressed="false">I borrowed</button>
+      <button type="button" id="dGotBack" aria-pressed="false">Got paid back</button>
+      <button type="button" id="dPaidBack" aria-pressed="false">I paid back</button>
+    </div>
+    <p class="minfo" id="dInfo"></p>
+    <div class="mfields">
+      <div class="field efull">
+        <label for="dPerson" id="dPersonLabel">Who</label>
+        <input id="dPerson" list="dPeople" maxlength="40" placeholder="e.g. Ravi">
+        <datalist id="dPeople"></datalist>
+      </div>
+      <div class="field">
+        <label for="dAmount">Amount</label>
+        <div class="amount-wrap"><span class="cursym">₹</span><input id="dAmount" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <div class="field">
+        <label for="dDate">Date</label>
+        <input id="dDate" type="date">
+      </div>
+      <div class="field efull">
+        <label for="dNote">Note (optional)</label>
+        <input id="dNote" maxlength="120" placeholder="e.g. Movie tickets">
+      </div>
+    </div>
+    <p class="formmsg" id="dMsg" role="status"></p>
+    <div class="efoot">
+      <button type="button" class="linkbtn danger-link" id="dDelete">Delete this entry</button>
+      <span class="headbtns">
+        <button type="button" class="ghost" id="dCancel">Cancel</button>
+        <button type="submit" class="small-primary" id="dSave">Save</button>
+      </span>
+    </div>
+  </form>
+</div>
+
 <script>
 (() => {
   const DEFAULT_EXPENSE = [
@@ -598,8 +732,10 @@ h1 { color: var(--accent); }
   const goals = () => state.settings.goals || [];
   const goalById = id => goals().find(g => g.id === id) || { id, name: "Savings", color: "#a3adc2", target: 0 };
   const isSaving = e => e.type === "save" || e.type === "withdraw";
+  const DEBT_TYPES = ["lent", "borrowed", "gotback", "paidback"];
+  const isDebt = e => DEBT_TYPES.includes(e.type);
   // How an entry changes your available balance.
-  const flow = e => e.type === "income" || e.type === "withdraw" ? e.amount : -e.amount;
+  const flow = e => ["income", "withdraw", "borrowed", "gotback"].includes(e.type) ? e.amount : -e.amount;
   const goalSaved = id => state.entries.filter(e => isSaving(e) && e.goal === id).reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0);
   const balanceBefore = date => state.entries.filter(e => e.date && e.date < date).reduce((t, e) => t + flow(e), 0);
   let store = null; // adapter
@@ -789,7 +925,8 @@ h1 { color: var(--accent); }
     const saved = netSaved(inMonth), prevSaved = netSaved(state.entries.filter(e => inRange(e, prevRange)));
     // Carry forward: everything before this period that wasn't spent or put into savings.
     const carried = balanceBefore(range.start);
-    const balance = carried + income - spent - saved;
+    const debtNet = inMonth.filter(isDebt).reduce((t, e) => t + flow(e), 0);
+    const balance = carried + income - spent - saved + debtNet;
     const labels = { now: range.short, prev: rangeFor(state.period, shiftAnchor(state.period, state.anchor, -1)).short };
     $("sSpent").textContent = fmt(spent);
     $("sIncome").textContent = fmt(income);
@@ -802,7 +939,8 @@ h1 { color: var(--accent); }
     const brk = (label, v, cls = "") => { const r = el("div", { className: "brkrow " + cls }); r.append(el("span", { textContent: label }), el("b", { textContent: v })); return r; };
     $("cLeft").replaceChildren(
       brk(carried < 0 ? `Short from ${labels.prev}` : `Brought from ${labels.prev}`, (carried < 0 ? "−" : "") + fmt(Math.abs(carried)), "carry"),
-      brk("+ Income", fmt(income)), brk("− Spent", fmt(spent)), brk(saved < 0 ? "+ Taken from savings" : "− To savings", fmt(Math.abs(saved))));
+      brk("+ Income", fmt(income)), brk("− Spent", fmt(spent)), brk(saved < 0 ? "+ Taken from savings" : "− To savings", fmt(Math.abs(saved))),
+      ...(debtNet ? [brk(debtNet < 0 ? "− Lent / repaid" : "+ Borrowed / got back", fmt(Math.abs(debtNet)))] : []));
     const nIn = inMonth.filter(e => e.type === "income").length, nEx = inMonth.filter(e => e.type === "expense").length;
     $("sSpentSub").textContent = nEx + (nEx === 1 ? " expense" : " expenses");
     $("sIncomeSub").textContent = nIn + (nIn === 1 ? " income entry" : " income entries");
@@ -814,6 +952,8 @@ h1 { color: var(--accent); }
     renderPie($("pieIncome"), $("pieIncNote"), inMonth, "income");
     renderList(inMonth);
     renderSavings();
+    renderDebts();
+    renderInsights();
     renderEntryModal();
     $("catEditor").hidden = !state.managing;
     document.body.style.overflow = state.managing ? "hidden" : "";
@@ -849,6 +989,7 @@ h1 { color: var(--accent); }
   const ed = { entry: null, type: "expense", cat: null, armed: false };
   function openEntry(e) {
     if (isSaving(e)) { openMoney(e.goal, e.type === "save" ? "in" : "out", e); return; }
+    if (isDebt(e)) { openDebt(e.type, e); return; }
     ed.entry = e; ed.type = e.type; ed.cat = e.cat; ed.armed = false;
     $("eAmount").value = String(e.amount); $("eDate").value = e.date; $("eNote").value = e.note || "";
     $("eCurSym").textContent = symbol(); $("eMsg").textContent = "";
@@ -1096,7 +1237,7 @@ h1 { color: var(--accent); }
     const byDay = new Map();
     items.forEach(e => { if (!byDay.has(e.date)) byDay.set(e.date, []); byDay.get(e.date).push(e); });
     list.replaceChildren(...[...byDay].map(([date, es]) => {
-      const day = document.createElement("div"); day.className = "day";
+      const day = document.createElement("div"); day.className = "day"; day.dataset.date = date;
       const head = document.createElement("div"); head.className = "dayhead";
       const [y, m, d] = date.split("-").map(Number);
       const l = document.createElement("span"); l.textContent = new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
@@ -1105,15 +1246,17 @@ h1 { color: var(--accent); }
       head.append(l, r); day.append(head);
       es.forEach(e => {
         const g = isSaving(e) ? goalById(e.goal) : null;
-        const c = g ? { name: (e.type === "save" ? "To savings · " : "From savings · ") + g.name, color: g.color } : catById(e.cat);
+        const DL = { lent: ["Lent to ", "#e8833a"], gotback: ["Paid back by ", "#2e9e6f"], borrowed: ["Borrowed from ", "#8a6cf0"], paidback: ["Paid back to ", "#5b6fd6"] };
+        const c = g ? { name: (e.type === "save" ? "To savings · " : "From savings · ") + g.name, color: g.color }
+          : isDebt(e) ? { name: DL[e.type][0] + e.person, color: DL[e.type][1] } : catById(e.cat);
         const row = document.createElement("div"); row.className = "entry"; row.dataset.id = e.id;
         const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = c.color;
         const what = document.createElement("div"); what.className = "what";
-        const b = document.createElement("b"); b.textContent = e.note || (g ? g.name : c.name);
+        const b = document.createElement("b"); b.textContent = e.note || (g ? g.name : isDebt(e) ? c.name : c.name);
         const s = document.createElement("small"); s.textContent = c.name;
         if (e.example) { const ch = document.createElement("span"); ch.className = "chip"; ch.textContent = "example"; s.append(ch); }
         what.append(b, s);
-        const amt = document.createElement("span"); amt.className = "amt num " + (g ? "v-save" : e.type === "expense" ? "v-spend" : "v-earn");
+        const amt = document.createElement("span"); amt.className = "amt num " + (g ? "v-save" : isDebt(e) ? "v-debt" : e.type === "expense" ? "v-spend" : "v-earn");
         amt.textContent = (flow(e) < 0 ? "−" : "+") + fmt(e.amount);
         const del = document.createElement("button"); del.type = "button"; del.className = "del";
         const confirming = state.pendingDelete === e.id;
@@ -1239,7 +1382,7 @@ h1 { color: var(--accent); }
     const q = v => { const t = String(v ?? ""); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const rows = [["Date", "Type", "Category", "Note", "Amount", "Currency"]];
     [...state.entries].sort((a, b) => a.date.localeCompare(b.date))
-      .forEach(e => rows.push([e.date, e.type === "save" ? "to savings" : e.type === "withdraw" ? "from savings" : e.type, isSaving(e) ? goalById(e.goal).name : catById(e.cat).name, e.note || "", e.amount.toFixed(2), state.settings.currency]));
+      .forEach(e => rows.push([e.date, ({ save: "to savings", withdraw: "from savings", lent: "lent", borrowed: "borrowed", gotback: "repaid to you", paidback: "you repaid" })[e.type] || e.type, isSaving(e) ? goalById(e.goal).name : isDebt(e) ? e.person : catById(e.cat).name, e.note || "", e.amount.toFixed(2), state.settings.currency]));
     if (await offerFile(`pocket-ledger-${stamp()}.csv`, "text/csv", rows.map(r => r.map(q).join(",")).join("\n")))
       okMsg(`Spreadsheet ready: ${plural(rows.length - 1)}.`);
   });
@@ -1251,8 +1394,8 @@ h1 { color: var(--accent); }
       if (!d || typeof d !== "object" || typeof d.entries !== "object" || Array.isArray(d.entries)) throw new Error("shape");
       const entries = {};
       for (const [id, e] of Object.entries(d.entries)) {
-        if (!e || typeof e !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !(Number(e.amount) > 0) || !["expense", "income", "save", "withdraw"].includes(e.type)) continue;
-        entries[String(id)] = { id: String(id), type: e.type, amount: Number(e.amount), cat: String(e.cat || ""), note: String(e.note || "").slice(0, 120), date: e.date, created: Number(e.created) || Date.now(), ...(e.goal ? { goal: String(e.goal) } : {}), ...(e.example ? { example: true } : {}) };
+        if (!e || typeof e !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !(Number(e.amount) > 0) || !["expense", "income", "save", "withdraw", ...DEBT_TYPES].includes(e.type)) continue;
+        entries[String(id)] = { id: String(id), type: e.type, amount: Number(e.amount), cat: String(e.cat || ""), note: String(e.note || "").slice(0, 120), date: e.date, created: Number(e.created) || Date.now(), ...(e.goal ? { goal: String(e.goal) } : {}), ...(e.person ? { person: String(e.person).slice(0, 40) } : {}), ...(e.example ? { example: true } : {}) };
       }
       pendingRestore = { entries, settings: d.settings && typeof d.settings === "object" ? d.settings : null };
       $("bConfirmText").textContent = `Replace everything on this device with ${plural(Object.keys(entries).length)} from "${f.name}"?`;
@@ -1270,6 +1413,315 @@ h1 { color: var(--accent); }
     pendingRestore = null; $("bConfirm").hidden = true; $("bFile").value = "";
     okMsg(`Restored ${plural(n)}.`);
   });
+
+  /* ---------- lent & borrowed ----------
+     lent: you gave someone money (−balance) · gotback: they repaid you (+)
+     borrowed: someone gave you money (+balance) · paidback: you repaid them (−) */
+  const personKey = p => (p || "").trim().toLowerCase();
+  function people() {
+    const map = new Map();
+    for (const e of state.entries.filter(isDebt)) {
+      const k = personKey(e.person); if (!k) continue;
+      if (!map.has(k)) map.set(k, { key: k, name: e.person.trim(), net: 0, entries: [], since: e.date });
+      const p = map.get(k);
+      p.net += e.type === "lent" || e.type === "paidback" ? e.amount : -e.amount;   // >0: they owe you
+      p.entries.push(e); if (e.date < p.since) p.since = e.date;
+    }
+    for (const p of map.values()) { p.net = Math.round(p.net * 100) / 100; p.entries.sort((a, b) => b.date.localeCompare(a.date)); }
+    return [...map.values()];
+  }
+  const daysSince = d => Math.max(0, Math.round((parseDs(todayStr()) - parseDs(d)) / 864e5));
+
+  function renderDebts() {
+    const list = people();
+    const owedToMe = list.filter(p => p.net > 0).reduce((t, p) => t + p.net, 0);
+    const iOwe = list.filter(p => p.net < 0).reduce((t, p) => t - p.net, 0);
+    $("debtTotals").replaceChildren(
+      el("span", { className: "dchip in", textContent: "Owed to you: " + fmt(owedToMe) }),
+      el("span", { className: "dchip out", textContent: "You owe: " + fmt(iOwe) }));
+    const open = list.filter(p => p.net !== 0).sort((a, b) => Math.abs(b.net) - Math.abs(a.net));
+    const settled = list.filter(p => p.net === 0);
+    const box = $("debts");
+    if (!list.length) {
+      const d = el("div", { className: "empty" });
+      d.append(el("strong", { textContent: "No one owes anyone" }), el("span", { textContent: "Use “I lent” when you give someone money, and “I borrowed” when someone gives you money. Repayments settle it." }));
+      box.replaceChildren(d); return;
+    }
+    const card = p => {
+      const c = el("div", { className: "person" + (p.net === 0 ? " settled" : "") });
+      const top = el("div", { className: "ptop" });
+      top.append(el("span", { className: "avatar", textContent: p.name.slice(0, 1).toUpperCase() }));
+      const who = el("div", { className: "pwho" });
+      who.append(el("b", { textContent: p.name }),
+        el("small", { textContent: p.net === 0 ? "All settled" : `Since ${parseDs(p.since).toLocaleDateString(undefined, { day: "numeric", month: "short" })} · ${daysSince(p.since)} days` }));
+      const amt = el("div", { className: "pamt num " + (p.net > 0 ? "v-earn" : p.net < 0 ? "v-spend" : "") });
+      amt.append(el("small", { textContent: p.net > 0 ? "owes you" : p.net < 0 ? "you owe" : "" }), fmt(Math.abs(p.net)));
+      top.append(who, amt);
+      const acts = el("div", { className: "gacts" });
+      if (p.net !== 0) {
+        const pay = el("button", { type: "button", className: "small-primary", textContent: p.net > 0 ? "Got paid back" : "Pay back" });
+        pay.addEventListener("click", () => openDebt(p.net > 0 ? "gotback" : "paidback", null, p));
+        acts.append(pay);
+      }
+      const more = el("button", { type: "button", className: "ghost", textContent: p.net > 0 ? "Lent more" : p.net < 0 ? "Borrowed more" : "New loan" });
+      more.addEventListener("click", () => openDebt(p.net < 0 ? "borrowed" : "lent", null, p));
+      acts.append(more);
+      const hist = el("details", { className: "phist" });
+      hist.append(el("summary", { textContent: `History (${p.entries.length})` }));
+      const labels = { lent: "You lent", gotback: "Paid you back", borrowed: "You borrowed", paidback: "You paid back" };
+      p.entries.forEach(e => {
+        const r = el("button", { type: "button", className: "hrow" });
+        r.append(el("span", { textContent: parseDs(e.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "2-digit" }) }),
+          el("span", { textContent: labels[e.type] + (e.note ? " · " + e.note : "") }), el("b", { className: "num", textContent: fmt(e.amount) }));
+        r.addEventListener("click", () => openDebt(e.type, e));
+        hist.append(r);
+      });
+      c.append(top, acts, hist);
+      return c;
+    };
+    const parts = open.map(card);
+    if (settled.length) {
+      const d = el("details", { className: "settledlist" });
+      d.append(el("summary", { textContent: `Settled (${settled.length})` }), ...settled.map(card));
+      parts.push(d);
+    }
+    box.replaceChildren(...parts);
+  }
+
+  const ds2 = { type: "lent", entry: null, armed: false, outstanding: 0 };
+  const DEBT_TITLES = { lent: "I lent money", borrowed: "I borrowed money", gotback: "Got paid back", paidback: "I paid back" };
+  function renderDebtModal() {
+    const t = ds2.type;
+    for (const [id, k] of [["dLent", "lent"], ["dBorrowed", "borrowed"], ["dGotBack", "gotback"], ["dPaidBack", "paidback"]]) $(id).setAttribute("aria-pressed", t === k);
+    $("debtTitle").textContent = (ds2.entry ? "Edit: " : "") + DEBT_TITLES[t];
+    const p = people().find(x => x.key === personKey($("dPerson").value));
+    let info = "";
+    if (p) {
+      let net = p.net;
+      if (ds2.entry && personKey(ds2.entry.person) === p.key) net -= ds2.entry.type === "lent" || ds2.entry.type === "paidback" ? ds2.entry.amount : -ds2.entry.amount;
+      ds2.outstanding = t === "gotback" ? Math.max(0, net) : t === "paidback" ? Math.max(0, -net) : Infinity;
+      info = net > 0 ? `${p.name} owes you ${fmt(net)}` : net < 0 ? `You owe ${p.name} ${fmt(-net)}` : `You and ${p.name} are settled`;
+    } else ds2.outstanding = t === "gotback" || t === "paidback" ? 0 : Infinity;
+    info += (info ? ". " : "") + ({ lent: "This takes the money out of your balance.", borrowed: "This adds the money to your balance.", gotback: "This adds the money back to your balance.", paidback: "This takes the money out of your balance." })[t];
+    $("dInfo").textContent = info;
+    $("dPersonLabel").textContent = t === "lent" || t === "gotback" ? "Who (they owe you)" : "Who (you owe them)";
+    $("dDelete").hidden = !ds2.entry;
+    $("dDelete").textContent = ds2.armed ? "Tap again to delete" : "Delete this entry"; $("dDelete").classList.toggle("armed", ds2.armed);
+    $("dSave").textContent = ds2.entry ? "Save changes" : "Save";
+    $("dPeople").replaceChildren(...people().map(x => el("option", { value: x.name })));
+  }
+  function openDebt(type, entry, person) {
+    Object.assign(ds2, { type, entry: entry || null, armed: false });
+    $("dPerson").value = entry?.person || person?.name || "";
+    $("dAmount").value = entry ? String(entry.amount) : (person && (type === "gotback" || type === "paidback") ? String(Math.abs(person.net)) : "");
+    $("dDate").value = entry?.date || todayStr();
+    $("dNote").value = entry?.note || "";
+    $("dMsg").textContent = "";
+    document.querySelectorAll(".cursym").forEach(n => n.textContent = symbol());
+    renderDebtModal(); showModal("debtModal");
+    ($("dPerson").value ? $("dAmount") : $("dPerson")).focus();
+  }
+  const closeDebt = () => hideModal("debtModal");
+  for (const [id, k] of [["dLent", "lent"], ["dBorrowed", "borrowed"], ["dGotBack", "gotback"], ["dPaidBack", "paidback"]])
+    $(id).addEventListener("click", () => { ds2.type = k; renderDebtModal(); });
+  $("dPerson").addEventListener("input", renderDebtModal);
+  $("newLent").addEventListener("click", () => openDebt("lent"));
+  $("newBorrowed").addEventListener("click", () => openDebt("borrowed"));
+  $("dClose").addEventListener("click", closeDebt);
+  $("dCancel").addEventListener("click", closeDebt);
+  $("debtModal").addEventListener("click", ev => { if (ev.target === $("debtModal")) closeDebt(); });
+  $("debtForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const person = $("dPerson").value.trim();
+    if (!person) { $("dMsg").textContent = "Enter who it's with."; $("dPerson").focus(); return; }
+    const amount = parseFloat($("dAmount").value.replace(/,/g, ""));
+    if (!(amount > 0)) { $("dMsg").textContent = "Enter an amount greater than zero."; $("dAmount").focus(); return; }
+    const date = $("dDate").value;
+    if (!date) { $("dMsg").textContent = "Pick a date."; return; }
+    renderDebtModal();
+    if (amount > ds2.outstanding + 0.001) {
+      $("dMsg").textContent = ds2.outstanding > 0 ? `Only ${fmt(ds2.outstanding)} is outstanding.` : (ds2.type === "gotback" ? `${person} doesn't owe you anything right now.` : `You don't owe ${person} anything right now.`);
+      return;
+    }
+    const existing = people().find(x => x.key === personKey(person));
+    const entry = { ...(ds2.entry || { id: uid(), created: Date.now() }), type: ds2.type, amount: Math.round(amount * 100) / 100,
+      person: existing ? existing.name : person, cat: "", note: $("dNote").value.trim(), date };
+    delete entry.goal;
+    try { await store.put(entry); closeDebt(); } catch { $("dMsg").textContent = "Couldn't save that. Try again."; }
+  });
+  $("dDelete").addEventListener("click", async () => {
+    if (!ds2.entry) return;
+    if (!ds2.armed) { ds2.armed = true; renderDebtModal(); return; }
+    try { await store.remove(ds2.entry.id); closeDebt(); } catch { $("dMsg").textContent = "Couldn't delete that. Try again."; }
+  });
+
+  /* ---------- insights ---------- */
+  const fmtShort = n => {
+    try { return new Intl.NumberFormat(undefined, { style: "currency", currency: state.settings.currency, notation: "compact", maximumFractionDigits: 1 }).format(n); }
+    catch { return fmt(n); }
+  };
+  const sumType = (list, t) => list.filter(e => e.type === t).reduce((s, e) => s + e.amount, 0);
+
+  function renderInsights() {
+    const range = rangeFor(state.period, state.anchor);
+    const prevRange = rangeFor(state.period, shiftAnchor(state.period, state.anchor, -1));
+    const now = state.entries.filter(e => inRange(e, range)), prev = state.entries.filter(e => inRange(e, prevRange));
+    const word = PERIOD_WORD[state.period], prevName = prevRange.short;
+    const spent = sumType(now, "expense"), prevSpent = sumType(prev, "expense"), income = sumType(now, "income");
+    const tips = [];   // {tone: good|bad|info, text}
+    const today = todayStr();
+    const isCurrent = today >= range.start && today < range.end;
+
+    // 1. Pace for the current period
+    if (isCurrent && spent > 0) {
+      const total = (parseDs(range.end) - parseDs(range.start)) / 864e5;
+      const elapsed = Math.max(1, (parseDs(today) - parseDs(range.start)) / 864e5 + 1);
+      if (elapsed < total) {
+        const projected = spent / elapsed * total;
+        let t = `At this pace you'll spend about ${fmt(Math.round(projected))} this ${word}`;
+        if (prevSpent > 0) t += projected > prevSpent ? `, ${fmt(Math.round(projected - prevSpent))} more than ${prevName}.` : `, ${fmt(Math.round(prevSpent - projected))} less than ${prevName}.`;
+        else t += ".";
+        tips.push({ tone: prevSpent > 0 && projected > prevSpent ? "bad" : "info", text: t });
+      }
+    }
+    // 2. Overall change (finished or past periods)
+    if (prevSpent > 0 && (!isCurrent || state.period === "week")) {
+      const pct = Math.round((spent - prevSpent) / prevSpent * 100);
+      if (pct !== 0) tips.push({ tone: pct < 0 ? "good" : "bad", text: `You spent ${Math.abs(pct)}% ${pct < 0 ? "less" : "more"} than ${prevName} (${fmt(spent)} vs ${fmt(prevSpent)}).` });
+    }
+    // 3. Biggest category jump vs previous period
+    const byCat = list => list.filter(e => e.type === "expense").reduce((m, e) => (m[e.cat] = (m[e.cat] || 0) + e.amount, m), {});
+    const cNow = byCat(now), cPrev = byCat(prev);
+    let up = null, down = null;
+    for (const id of new Set([...Object.keys(cNow), ...Object.keys(cPrev)])) {
+      const d = (cNow[id] || 0) - (cPrev[id] || 0);
+      if (cPrev[id] > 0 && (!up || d > up.d)) up = { id, d };
+      if (cPrev[id] > 0 && (!down || d < down.d)) down = { id, d };
+    }
+    if (up && up.d > 0) tips.push({ tone: "bad", text: `${catById(up.id).name} is up ${fmt(up.d)} (+${Math.round(up.d / cPrev[up.id] * 100)}%) compared with ${prevName}.` });
+    if (down && down.d < 0 && (!up || down.id !== up.id)) tips.push({ tone: "good", text: `You cut ${catById(down.id).name} by ${fmt(-down.d)} compared with ${prevName}.` });
+    // 4. Biggest share
+    const top = Object.entries(cNow).sort((a, b) => b[1] - a[1])[0];
+    if (top && spent > 0) tips.push({ tone: "info", text: `${catById(top[0]).name} is ${Math.round(top[1] / spent * 100)}% of your spending this ${word}.` });
+    // 5. Savings rate
+    if (income > 0) {
+      const saved = now.filter(isSaving).reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0);
+      const kept = income - spent;
+      tips.push({ tone: kept >= 0 ? "good" : "bad", text: kept >= 0
+        ? `You kept ${Math.round(kept / income * 100)}% of your income this ${word}${saved > 0 ? `, and moved ${fmt(saved)} into savings` : ""}.`
+        : `You spent ${fmt(-kept)} more than you earned this ${word}.` });
+    }
+    // 6. Goal ETA from the last 3 months of saving
+    const threeAgo = ds(new Date(parseDs(today).getFullYear(), parseDs(today).getMonth() - 3, parseDs(today).getDate()));
+    for (const g of goals()) {
+      const have = goalSaved(g.id), target = Number(g.target) || 0;
+      if (!target || have >= target) continue;
+      const recent = state.entries.filter(e => isSaving(e) && e.goal === g.id && e.date > threeAgo && e.date <= today)
+        .reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0) / 3;
+      if (recent > 0) {
+        const months = Math.ceil((target - have) / recent);
+        const when = new Date(parseDs(today).getFullYear(), parseDs(today).getMonth() + months, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+        tips.push({ tone: "good", text: `At your recent pace (${fmt(Math.round(recent))}/month) you'll reach ${g.name} in about ${months} month${months === 1 ? "" : "s"}, around ${when}.` });
+      }
+    }
+    // 7. Old debts
+    const oldest = people().filter(p => p.net > 0 && daysSince(p.since) >= 30).sort((a, b) => a.since.localeCompare(b.since))[0];
+    if (oldest) tips.push({ tone: "info", text: `${oldest.name} has owed you ${fmt(oldest.net)} for ${daysSince(oldest.since)} days.` });
+
+    const box = $("tips");
+    if (!tips.length) { box.replaceChildren(el("li", { className: "tip info", textContent: "Add a few entries and tips about your spending will appear here." })); }
+    else box.replaceChildren(...tips.slice(0, 6).map(t => el("li", { className: "tip " + t.tone, textContent: t.text })));
+    renderTrends();
+    renderCalendar();
+  }
+
+  /* 12-month trends (6 on narrow screens): income, spending and savings side by side */
+  let trendSel = null;
+  function renderTrends() {
+    const n = window.matchMedia("(max-width: 560px)").matches ? 6 : 12;
+    const a = parseDs(state.anchor);
+    const months = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const start = new Date(a.getFullYear(), a.getMonth() - i, 1), end = new Date(a.getFullYear(), a.getMonth() - i + 1, 1);
+      const r = { start: ds(start), end: ds(end) };
+      const list = state.entries.filter(e => inRange(e, r));
+      months.push({ key: ds(start), label: start.toLocaleDateString(undefined, { month: "short" }), full: start.toLocaleDateString(undefined, { month: "long", year: "numeric" }),
+        income: sumType(list, "income"), spent: sumType(list, "expense"),
+        saved: list.filter(isSaving).reduce((t, e) => t + (e.type === "save" ? e.amount : -e.amount), 0) });
+    }
+    const max = Math.max(1, ...months.flatMap(m => [m.income, m.spent, m.saved]));
+    // nice axis top
+    const mag = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / mag) * mag;
+    const W = n === 6 ? 360 : 720, H = n === 6 ? 210 : 230, L = n === 6 ? 46 : 56, R = 6, T = 10, B = 28, cw = (W - L - R) / n, bw = Math.min(16, cw / 4.2);
+    const y = v => T + (H - T - B) * (1 - Math.max(0, v) / top);
+    const svgEl = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "trendsvg", role: "img", "aria-label": `Income, spending and savings for the last ${n} months` });
+    for (let i = 0; i <= 4; i++) {
+      const v = top * i / 4, yy = y(v);
+      svgEl.append(svg("line", { x1: L, x2: W - R, y1: yy, y2: yy, class: "grid" }));
+      const t = svg("text", { x: L - 6, y: yy + 4, "text-anchor": "end", class: "axis" }); t.textContent = fmtShort(v); svgEl.append(t);
+    }
+    const bar = (x, v, cls) => { const h = Math.max(0, y(0) - y(v)); return svg("rect", { x, y: y(v), width: bw, height: h, rx: Math.min(4, bw / 2), class: cls }); };
+    months.forEach((m, i) => {
+      const cx = L + cw * i + cw / 2;
+      const g = svg("g", { class: "tgroup" + (m.key === trendSel ? " on" : "") + (m.key.slice(0, 7) === state.anchor.slice(0, 7) ? " cur" : ""), tabindex: "0", role: "button", "aria-label": `${m.full}: income ${fmt(m.income)}, spent ${fmt(m.spent)}, saved ${fmt(m.saved)}` });
+      g.append(svg("rect", { x: L + cw * i + 2, y: T, width: cw - 4, height: H - T - B + 4, class: "hit", rx: 6 }));
+      g.append(bar(cx - bw * 1.5 - 2, m.income, "b-in"), bar(cx - bw / 2, m.spent, "b-out"), bar(cx + bw / 2 + 2, m.saved, "b-save"));
+      const t = svg("text", { x: cx, y: H - 8, "text-anchor": "middle", class: "axis" + (m.key.slice(0, 7) === state.anchor.slice(0, 7) ? " curlabel" : "") }); t.textContent = m.label; g.append(t);
+      const show = () => { trendSel = m.key; $("trendInfo").textContent = `${m.full}: income ${fmt(m.income)} · spent ${fmt(m.spent)} · saved ${fmt(m.saved)} · ${m.income - m.spent >= 0 ? "kept " + fmt(m.income - m.spent) : "overspent " + fmt(m.spent - m.income)}`; svgEl.querySelectorAll(".tgroup").forEach(x => x.classList.toggle("on", x === g)); };
+      g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+      g.addEventListener("click", () => { show(); state.period = "month"; state.anchor = m.key; try { localStorage.setItem("pocket-ledger-period", "month"); } catch {} render(); });
+      svgEl.append(g);
+    });
+    $("trendChart").replaceChildren(svgEl);
+    $("trendTitle").textContent = `Last ${n} months`;
+    if (!trendSel || !months.some(m => m.key === trendSel)) {
+      const tot = months.reduce((t, m) => ({ i: t.i + m.income, s: t.s + m.spent }), { i: 0, s: 0 });
+      const active = months.filter(m => m.income || m.spent || m.saved).length || 1;
+      $("trendInfo").textContent = `Last ${n} months: income ${fmt(tot.i)} · spent ${fmt(tot.s)} · average spending ${fmt(Math.round(tot.s / active))} per month you logged. Tap a month to open it.`;
+    }
+  }
+
+  /* Calendar: the month you're viewing, coloured by how much you spent each day */
+  function renderCalendar() {
+    const a = parseDs(state.anchor), y0 = a.getFullYear(), m0 = a.getMonth();
+    const first = new Date(y0, m0, 1), days = new Date(y0, m0 + 1, 0).getDate();
+    $("calTitle").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    const per = {};
+    state.entries.forEach(e => { if (e.date && e.date.startsWith(ds(first).slice(0, 7))) { const d = per[e.date] ||= { spent: 0, income: 0 }; if (e.type === "expense") d.spent += e.amount; if (e.type === "income") d.income += e.amount; } });
+    const maxDay = Math.max(1, ...Object.values(per).map(d => d.spent));
+    const grid = $("calGrid"); const cells = [];
+    const wk = [...Array(7)].map((_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(undefined, { weekday: "narrow" }));   // 1 Jan 2024 was a Monday
+    wk.forEach(w => cells.push(el("div", { className: "cwd", textContent: w })));
+    const lead = (first.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) cells.push(el("div", { className: "cday blank" }));
+    const today = todayStr(); let noSpend = 0, best = null;
+    for (let d = 1; d <= days; d++) {
+      const key = ds(new Date(y0, m0, d)), info = per[key];
+      const c = el("button", { type: "button", className: "cday" + (key === today ? " today" : "") + (key > today ? " future" : "") });
+      if (info?.spent) {
+        const k = 0.15 + 0.75 * (info.spent / maxDay);
+        c.style.background = `color-mix(in srgb, var(--spend) ${Math.round(k * 100)}%, var(--surface))`;
+        if (k > 0.55) c.classList.add("hot");
+        if (!best || info.spent > best.v) best = { d, v: info.spent };
+      } else if (key <= today) noSpend++;
+      c.append(el("span", { className: "cnum", textContent: d }));
+      if (info?.spent) c.append(el("span", { className: "camt", textContent: fmtShort(info.spent) }));
+      if (info?.income) c.append(el("span", { className: "cinc", title: "Income" }));
+      c.setAttribute("aria-label", `${d} ${first.toLocaleDateString(undefined, { month: "long" })}: ${info?.spent ? "spent " + fmt(info.spent) : "no spending"}${info?.income ? ", income " + fmt(info.income) : ""}`);
+      c.addEventListener("click", () => {
+        if (state.period !== "month" || !state.anchor.startsWith(key.slice(0, 7))) { state.period = "month"; state.anchor = key; render(); }
+        const target = document.querySelector(`.day[data-date="${key}"]`);
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
+        else { $("calInfo").textContent = `Nothing logged on ${d} ${first.toLocaleDateString(undefined, { month: "short" })}.`; }
+      });
+      cells.push(c);
+    }
+    grid.replaceChildren(...cells);
+    $("calInfo").textContent = best ? `Biggest day: ${best.d} ${first.toLocaleDateString(undefined, { month: "short" })} (${fmt(best.v)}) · No-spend days${today.startsWith(ds(first).slice(0, 7)) ? " so far" : ""}: ${noSpend}. Tap a day to see its entries.` : "No spending logged this month yet.";
+  }
+
+  let lastNarrow = window.matchMedia("(max-width: 560px)").matches;
+  window.addEventListener("resize", () => { const n = window.matchMedia("(max-width: 560px)").matches; if (n !== lastNarrow) { lastNarrow = n; renderTrends(); } });
 
   /* ---------- savings goals ---------- */
   function renderSavings() {
@@ -1412,7 +1864,7 @@ h1 { color: var(--accent); }
   });
   document.addEventListener("keydown", ev => {
     if (ev.key !== "Escape") return;
-    if (!$("moneyModal").hidden) closeMoney(); else if (!$("goalModal").hidden) closeGoal();
+    if (!$("moneyModal").hidden) closeMoney(); else if (!$("goalModal").hidden) closeGoal(); else if (!$("debtModal").hidden) closeDebt();
   });
 
   init();
