@@ -1,6 +1,6 @@
 /* Pocket Ledger service worker: makes the app open and work with no internet.
    Bump VERSION whenever you change index.html (or any file below) so phones pick up the update. */
-const VERSION = "pocket-ledger-v6";
+const VERSION = "pocket-ledger-v7";
 // The app itself: must be saved for offline use.
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 // Icons: saved when present, but a missing icon never stops the app working offline.
@@ -52,7 +52,13 @@ self.addEventListener("fetch", event => {
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
+        .then(res => {
+          // Only a good response for the app page itself may replace the saved copy (never a 404 or error page).
+          const path = new URL(res.url || req.url).pathname;
+          const isApp = path === new URL("./", self.location).pathname || path.endsWith("/index.html");
+          if (res.ok && !res.redirected && isApp) { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); }
+          return res;
+        })
         .catch(() => caches.match("./index.html"))
     );
     return;

@@ -53,13 +53,15 @@ final class LedgerViewController: UIViewController, WKNavigationDelegate, WKUIDe
         webView.scrollView.backgroundColor = cream
         webView.scrollView.contentInsetAdjustmentBehavior = .never   // the page handles the notch itself
         webView.allowsLinkPreview = false
-        if #available(iOS 16.4, *) { webView.isInspectable = true }
+        #if DEBUG
+        if #available(iOS 16.4, *) { webView.isInspectable = true }   // Safari Web Inspector, development builds only
+        #endif
         view = webView
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let web = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true)
+        let web = webFolder
         webView.loadFileURL(web.appendingPathComponent("index.html"), allowingReadAccessTo: web)
     }
 
@@ -90,10 +92,23 @@ final class LedgerViewController: UIViewController, WKNavigationDelegate, WKUIDe
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "save", let text = message.body as? String,
+        // Only the app's own bundled page may save; anything else loaded in the web view is ignored.
+        guard message.name == "save", message.frameInfo.isMainFrame,
+              let sender = message.frameInfo.request.url, isBundledPage(sender),
+              let text = message.body as? String,
               let data = text.data(using: .utf8),
               (try? JSONSerialization.jsonObject(with: data)) != nil else { return }
-        try? data.write(to: dataURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        try? data.write(to: dataURL, options: [.atomic, .completeFileProtection])
+        // Keep the start-up copy current, so a reload never brings back older data.
+        controller.removeAllUserScripts()
+        controller.addUserScript(WKUserScript(source: storageBridgeScript(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    private var webFolder: URL { Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true) }
+
+    /// True only for files inside the app's own bundled web folder.
+    private func isBundledPage(_ url: URL) -> Bool {
+        url.isFileURL && url.resolvingSymlinksInPath().path.hasPrefix(webFolder.resolvingSymlinksInPath().path + "/")
     }
 
     // MARK: Links, and "Save backup file" / "Export spreadsheet"
@@ -101,11 +116,13 @@ final class LedgerViewController: UIViewController, WKNavigationDelegate, WKUIDe
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if navigationAction.shouldPerformDownload { decisionHandler(.download); return }
-        if let url = navigationAction.request.url, ["http", "https", "mailto", "tel"].contains(url.scheme ?? "") {
-            UIApplication.shared.open(url)          // web links open in Safari
-            decisionHandler(.cancel); return
+        guard let url = navigationAction.request.url else { decisionHandler(.cancel); return }
+        // Only the app's own files (and in-page blob/about URLs) may load inside the app.
+        if isBundledPage(url) || ["blob", "about"].contains(url.scheme ?? "") { decisionHandler(.allow); return }
+        if ["http", "https", "mailto", "tel"].contains(url.scheme ?? ""), navigationAction.navigationType == .linkActivated {
+            UIApplication.shared.open(url)          // links the user taps open in Safari
         }
-        decisionHandler(.allow)
+        decisionHandler(.cancel)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse,

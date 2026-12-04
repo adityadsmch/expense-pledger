@@ -7,6 +7,7 @@
 <meta name="description" content="Track your expenses and income with monthly totals, category charts and week, month and year views.">
 <meta name="theme-color" content="#fff3df">
 <meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src 'self'; manifest-src 'self' file:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- iPhone home-screen app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -734,6 +735,30 @@ h1 { color: var(--accent); }
   // Colors the first version shipped with: a saved category still on one of these gets the new default.
   const OLD_DEFAULT_COLORS = {"food": "#d9822b", "dining": "#c0504d", "transport": "#3b82b8", "bills": "#6b5fb5", "rent": "#8a6d3b", "shopping": "#c2569b", "health": "#2e9e8f", "fun": "#d4a72c", "travel": "#4f9a4a", "other": "#7f8c8d", "salary": "#2b7a3d", "freelance": "#2e9e8f", "gift": "#c2569b", "refund": "#3b82b8", "income_other": "#7f8c8d"};
   const NEW_DEFAULT_COLORS = Object.fromEntries([...DEFAULT_EXPENSE, ...DEFAULT_INCOME].map(c => [c.id, c.color]));
+  // Settings can come from a restored backup file, so treat every field as untrusted.
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  function cleanList(list, fallback, limit) {
+    if (!Array.isArray(list)) return null;
+    const seen = new Set();
+    const out = list.filter(isObj).map((c, i) => ({ ...c,
+      id: String(c.id ?? ""), name: String(c.name ?? "").trim().slice(0, limit),
+      color: typeof c.color === "string" && HEX.test(c.color) ? c.color : fallback[i % fallback.length] }))
+      .filter(c => c.id && c.name && !seen.has(c.id) && seen.add(c.id));
+    return out;
+  }
+  function cleanSettings(s) {
+    if (!isObj(s)) return null;
+    const c = isObj(s.categories) ? s.categories : {};
+    const budgets = {};
+    if (isObj(s.budgets)) for (const [k, v] of Object.entries(s.budgets)) { const n = Number(v); if (Number.isFinite(n) && n > 0) budgets[String(k)] = n; }
+    const goals = (cleanList(s.goals, PALETTE, 40) || []).map(g => {
+      const t = Number(g.target);
+      return { id: g.id, name: g.name, color: g.color, target: Number.isFinite(t) && t > 0 ? t : 0, ...(g.created ? { created: Number(g.created) || 0 } : {}) };
+    }).filter(g => g.target > 0);
+    return { currency: typeof s.currency === "string" && /^[A-Z]{3}$/.test(s.currency) ? s.currency : "INR", budgets, goals,
+      categories: { expense: cleanList(c.expense, PALETTE, 40), income: cleanList(c.income, PALETTE, 40) } };
+  }
   const refresh = list => list.map(c => OLD_DEFAULT_COLORS[c.id] && c.color.toLowerCase() === OLD_DEFAULT_COLORS[c.id] ? { ...c, color: NEW_DEFAULT_COLORS[c.id] } : c);
 
   const $ = id => document.getElementById(id);
@@ -829,16 +854,17 @@ h1 { color: var(--accent); }
   function setSync(t) { $("sync").textContent = t; }
 
   function onData(entries, settings) {
-    state.entries = entries.map(e => ({ ...e, amount: Number(e.amount) || 0 }));
+    state.entries = entries.filter(isObj).map(e => ({ ...e, amount: Number(e.amount) || 0, note: String(e.note ?? ""), date: String(e.date ?? ""), cat: String(e.cat ?? ""), ...(e.person != null ? { person: String(e.person) } : {}) })).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.date));
+    settings = cleanSettings(settings);
     if (settings) {
-      const c = settings.categories || {};
+      const c = settings.categories;
       state.settings = {
-        currency: settings.currency || "INR",
-        budgets: { ...(settings.budgets || {}) },
-        goals: Array.isArray(settings.goals) ? settings.goals.filter(g => g && g.id && g.name) : [],
+        currency: settings.currency,
+        budgets: settings.budgets,
+        goals: settings.goals,
         categories: {
-          expense: Array.isArray(c.expense) && c.expense.length ? refresh(c.expense) : DEFAULT_EXPENSE,
-          income: Array.isArray(c.income) && c.income.length ? refresh(c.income) : DEFAULT_INCOME,
+          expense: c.expense?.length ? refresh(c.expense) : DEFAULT_EXPENSE,
+          income: c.income?.length ? refresh(c.income) : DEFAULT_INCOME,
         },
       };
     }
@@ -1486,7 +1512,7 @@ h1 { color: var(--accent); }
       okMsg(`Backup ready: ${plural(Object.keys(data.entries).length)}.`);
   });
   $("bCsv").addEventListener("click", async () => {
-    const q = v => { const t = String(v ?? ""); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const q = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const rows = [["Date", "Type", "Category", "Note", "Amount", "Currency"]];
     [...state.entries].sort((a, b) => a.date.localeCompare(b.date))
       .forEach(e => rows.push([e.date, ({ save: "to savings", withdraw: "from savings", lent: "lent", borrowed: "borrowed", gotback: "repaid to you", paidback: "you repaid" })[e.type] || e.type, isSaving(e) ? goalById(e.goal).name : isDebt(e) ? e.person : catById(e.cat).name, e.note || "", e.amount.toFixed(2), state.settings.currency]));
@@ -1504,7 +1530,7 @@ h1 { color: var(--accent); }
         if (!e || typeof e !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !(Number(e.amount) > 0) || !["expense", "income", "save", "withdraw", ...DEBT_TYPES].includes(e.type)) continue;
         entries[String(id)] = { id: String(id), type: e.type, amount: Number(e.amount), cat: String(e.cat || ""), note: String(e.note || "").slice(0, 120), date: e.date, created: Number(e.created) || Date.now(), ...(e.goal ? { goal: String(e.goal) } : {}), ...(e.person ? { person: String(e.person).slice(0, 40) } : {}), ...(e.example ? { example: true } : {}) };
       }
-      pendingRestore = { entries, settings: d.settings && typeof d.settings === "object" ? d.settings : null };
+      pendingRestore = { entries, settings: cleanSettings(d.settings) };
       $("bConfirmText").textContent = `Replace everything on this device with ${plural(Object.keys(entries).length)} from "${f.name}"?`;
       $("bConfirm").hidden = false;
     } catch {
