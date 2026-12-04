@@ -71,6 +71,28 @@ cd "expense manager/mac-app" && ./build.sh
 
 Then copy the new `Pocket Ledger.app` into Applications again, replacing the old one. Your entries stay.
 
+## iPhone app (native)
+
+The `ios-app` folder is an Xcode project for a real iPhone app: **Pocket Ledger**. It's the same app as the home-screen version, but:
+
+- Your entries are also saved in the app's own file (`ledger.json`), so clearing Safari's website data can't erase them, and they're included in your iPhone/iCloud backup.
+- It works fully offline from the first open, and runs on iPhone and iPad.
+- "Save backup file" and "Export spreadsheet" open the share sheet (Save to Files, AirDrop, WhatsApp…).
+
+**Put it on your iPhone** (with a cable, using the Xcode already on this Mac):
+
+1. Open `ios-app/PocketLedger.xcodeproj` in Xcode.
+2. Click **PocketLedger** at the top of the left sidebar → **Signing & Capabilities** → **Team** → choose your Apple ID (**Add an Account…** the first time). If Xcode says the bundle identifier is taken, change it to something of your own, e.g. `com.yourname.pocketledger`.
+3. Plug in your iPhone, unlock it, and tap **Trust**. On the iPhone, turn on **Settings → Privacy & Security → Developer Mode** (it restarts once).
+4. In Xcode's top bar, pick your iPhone as the device and press **▶ Run**.
+5. The first time, on the iPhone go to **Settings → General → VPN & Device Management**, tap your Apple ID and **Trust**. Then open Pocket Ledger.
+
+With a free Apple ID the app stops opening after **7 days**. Plug in and press ▶ Run again to renew it; your entries stay. A paid Apple Developer account ($99/year) makes it last a year and allows TestFlight/App Store.
+
+**After changing `index.html`**, just press ▶ Run again: Xcode copies the latest web app into the iPhone app automatically.
+
+The native iPhone app, the home-screen version and the Mac app each keep separate data. Move entries between them with **Backup → Save backup file** and **Restore from backup**.
+
 ## Try it on your computer first
 
 ```bash
