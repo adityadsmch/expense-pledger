@@ -1,6 +1,6 @@
 /* Pocket Ledger service worker: makes the app open and work with no internet.
    Bump VERSION whenever you change index.html (or any file below) so phones pick up the update. */
-const VERSION = "pocket-ledger-v8";
+const VERSION = "pocket-ledger-v9";
 // The app itself: must be saved for offline use.
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 // Icons: saved when present, but a missing icon never stops the app working offline.

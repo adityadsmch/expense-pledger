@@ -272,6 +272,27 @@ button { cursor: pointer; }
 .monthhead.viewing b::after { content: "Viewing"; margin-left: 8px; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; background: var(--hi); color: var(--hi-ink); padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
 .day.inrange .dayhead { box-shadow: inset 4px 0 0 var(--hi); }
 .listend { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 14px 0 0; }
+/* tabs */
+.tabhide { display: none !important; }
+.tabbar { position: sticky; top: max(8px, env(safe-area-inset-top, 0px)); z-index: 40; justify-self: center; display: flex; gap: 4px;
+  background: var(--surface); border-radius: 999px; box-shadow: var(--shadow); padding: 5px; }
+.tabbtn { border: 0; background: transparent; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
+  font-size: 0.95rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+.tabbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tabbtn:hover { color: var(--fg); }
+.tabbtn[aria-selected="true"] { background: var(--hi); color: var(--hi-ink); }
+.tabbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 700px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar { position: fixed; top: auto; left: 0; right: 0; bottom: 0; justify-self: stretch; width: auto; border-radius: 22px 22px 0 0; justify-content: space-around; gap: 0;
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    box-shadow: 0 -4px 20px rgb(15 50 80 / 0.12); }
+  .tabbtn { flex: 1; flex-direction: column; gap: 3px; padding: 6px 4px; font-size: 0.74rem; border-radius: 16px; min-height: 52px; justify-content: center; }
+  .tabbtn svg { width: 24px; height: 24px; }
+  .tabbtn[aria-selected="true"] { background: transparent; color: var(--accent); }
+  .tabbtn[aria-selected="true"] svg { background: var(--hi); color: var(--hi-ink); border-radius: 999px; width: 52px; height: 28px; padding: 3px 0; }
+  .ptoast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+}
 .ptoast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; background: var(--fg); color: var(--surface); font-weight: 700; font-size: 0.95rem; padding: 10px 18px; border-radius: 999px; box-shadow: var(--shadow); pointer-events: none; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .ptoast.show { animation: toastin .2s ease-out; }
@@ -403,12 +424,19 @@ h1 { color: var(--accent); }
     </div>
   </header>
 
-  <div class="banner" id="exampleBanner" hidden>
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" class="tabbtn" id="tab-home" data-tab="home" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button>
+    <button type="button" role="tab" class="tabbtn" id="tab-insights" data-tab="insights" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Insights</span></button>
+    <button type="button" role="tab" class="tabbtn" id="tab-savings" data-tab="savings" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.5c0-3-3-5.5-7-5.5S5 6.5 5 9.5c0 2 1 3.5 2.5 4.5V18h3v-2h3v2h3v-4c1-.6 1.8-1.5 2.2-2.5H21v-3h-1.6"/><circle cx="15.5" cy="9" r=".6" fill="currentColor"/></svg><span>Savings</span></button>
+    <button type="button" role="tab" class="tabbtn" id="tab-lent" data-tab="lent" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/></svg><span>Lent</span></button>
+  </nav>
+
+  <div class="banner" id="exampleBanner" data-tabs="home" hidden>
     <span>You're looking at example entries. Delete them all once you've seen how it works.</span>
     <button class="ghost" id="clearExamples">Remove examples</button>
   </div>
 
-  <section class="periodbar" aria-label="Choose a period">
+  <section class="periodbar" aria-label="Choose a period" data-tabs="home insights">
     <div class="kind periodtabs" role="group" aria-label="Period length">
       <button type="button" id="pWeek" aria-pressed="false">Week</button>
       <button type="button" id="pMonth" aria-pressed="true">Month</button>
@@ -423,14 +451,14 @@ h1 { color: var(--accent); }
     <p class="swipehint" id="swipeHint">Tip: swipe left or right anywhere to change month</p>
   </section>
 
-  <section class="summary" aria-label="Period summary">
+  <section class="summary" aria-label="Period summary" data-tabs="home">
     <div class="stat"><span class="label">Spent</span><span class="value num v-spend" id="sSpent">0</span><div class="cmp" id="cSpent"></div><span class="sub" id="sSpentSub">&nbsp;</span></div>
     <div class="stat"><span class="label">Income</span><span class="value num v-earn" id="sIncome">0</span><div class="cmp" id="cIncome"></div><span class="sub" id="sIncomeSub">&nbsp;</span></div>
     <div class="stat"><span class="label">Saved</span><span class="value num v-save" id="sSaved">0</span><div class="cmp" id="cSaved"></div><span class="sub" id="sSavedSub">&nbsp;</span></div>
     <div class="stat"><span class="label">Balance</span><span class="value num" id="sLeft">0</span><div class="cmp brk" id="cLeft"></div><span class="sub" id="sLeftSub">&nbsp;</span></div>
   </section>
 
-  <form class="add" id="addForm" autocomplete="off">
+  <form class="add" id="addForm" autocomplete="off" data-tabs="home">
     <div class="kind" role="group" aria-label="Entry type">
       <button type="button" id="kExpense" aria-pressed="true">Expense</button>
       <button type="button" id="kIncome" aria-pressed="false">Income</button>
@@ -461,7 +489,7 @@ h1 { color: var(--accent); }
     <p class="formmsg" id="formMsg" role="status"></p>
   </form>
 
-  <section class="panel" aria-labelledby="goalsTitle">
+  <section class="panel" aria-labelledby="goalsTitle" data-tabs="savings">
     <div class="panelhead">
       <h2 id="goalsTitle">Savings goals</h2>
       <button type="button" class="small-primary" id="newGoal">+ New goal</button>
@@ -470,7 +498,7 @@ h1 { color: var(--accent); }
     <div class="goals" id="goals"></div>
   </section>
 
-  <section class="panel" aria-labelledby="debtTitleH">
+  <section class="panel" aria-labelledby="debtTitleH" data-tabs="lent">
     <div class="panelhead">
       <h2 id="debtTitleH">Lent &amp; borrowed</h2>
       <span class="headbtns">
@@ -482,7 +510,7 @@ h1 { color: var(--accent); }
     <div class="people" id="debts"></div>
   </section>
 
-  <div class="pies">
+  <div class="pies" data-tabs="insights">
     <section class="panel" aria-labelledby="pieExpTitle">
       <div class="panelhead"><h2 id="pieExpTitle">Expenses by category</h2><span class="note" id="pieExpNote"></span></div>
       <div class="pie" id="pieExpense"></div>
@@ -493,7 +521,7 @@ h1 { color: var(--accent); }
     </section>
   </div>
 
-  <section class="panel" aria-labelledby="insTitle">
+  <section class="panel" aria-labelledby="insTitle" data-tabs="insights">
     <div class="panelhead"><h2 id="insTitle">Insights</h2></div>
     <ul class="tips" id="tips"></ul>
     <div class="trendhead">
@@ -504,13 +532,13 @@ h1 { color: var(--accent); }
     <p class="note" id="trendInfo"></p>
   </section>
 
-  <section class="panel" aria-labelledby="calTitle">
+  <section class="panel" aria-labelledby="calTitle" data-tabs="insights">
     <div class="panelhead"><h2 id="calTitle">Calendar</h2><span class="tlegend"><i class="lg out"></i>More spending = darker · <i class="lg in round"></i>income</span></div>
     <div class="cal" id="calGrid"></div>
     <p class="note" id="calInfo"></p>
   </section>
 
-  <div class="main">
+  <div class="main" data-tabs="home">
     <section class="panel" aria-labelledby="listTitle">
       <div class="panelhead">
         <h2 id="listTitle">Entries</h2>
@@ -1359,7 +1387,7 @@ h1 { color: var(--accent); }
     list.replaceChildren(...blocks);
     // Jump to the period you're viewing when it changes; otherwise stay where you were.
     const key = state.period + "|" + range.start + "|" + q + "|" + fc;
-    if (key !== listKey) {
+    if (key !== listKey && list.offsetParent) {
       listKey = key;
       const target = list.querySelector(".day.inrange") ||
         [...list.querySelectorAll(".day")].find(d => d.dataset.date < range.start) ||
@@ -1371,7 +1399,35 @@ h1 { color: var(--accent); }
 
   /* ---------- swipe between weeks / months / years ---------- */
   let toastTimer = null;
+  /* ---------- tabs ---------- */
+  const TABS = ["home", "insights", "savings", "lent"];
+  let tab = "home";
+  try { const t = localStorage.getItem("pocket-ledger-tab"); if (TABS.includes(t)) tab = t; } catch {}
+  const periodOn = () => tab === "home" || tab === "insights";
+  function applyTab() {
+    document.querySelectorAll("[data-tabs]").forEach(n => n.classList.toggle("tabhide", !n.dataset.tabs.split(" ").includes(tab)));
+    document.querySelectorAll(".tabbtn").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  }
+  function showTab(t, { scroll = true } = {}) {
+    if (!TABS.includes(t)) return;
+    tab = t; applyTab();
+    try { localStorage.setItem("pocket-ledger-tab", t); } catch {}
+    if (scroll) window.scrollTo({ top: 0 });
+    render();
+  }
+  document.querySelectorAll(".tabbtn").forEach(b => {
+    b.addEventListener("click", () => showTab(b.dataset.tab));
+    b.addEventListener("keydown", e => {   // ← → move between tabs, like any tab bar
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); e.stopPropagation();
+      const next = TABS[(TABS.indexOf(tab) + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+      showTab(next, { scroll: false }); $("tab-" + next).focus();
+    });
+  });
+  applyTab();
+
   function goPeriod(step) {
+    if (!periodOn()) return;
     state.anchor = shiftAnchor(state.period, state.anchor, step);
     render();
     const t = $("periodToast");
@@ -1396,7 +1452,7 @@ h1 { color: var(--accent); }
   // Two-finger sideways swipe on a Mac trackpad
   let wheelAcc = 0, wheelLock = 0, wheelIdle = null;
   document.addEventListener("wheel", e => {
-    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || modalOpen() || noSwipe(e.target)) return;
+    if (!periodOn() || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || modalOpen() || noSwipe(e.target)) return;
     e.preventDefault();
     clearTimeout(wheelIdle); wheelIdle = setTimeout(() => { wheelAcc = 0; }, 250);
     if (Date.now() < wheelLock) return;
@@ -1406,7 +1462,7 @@ h1 { color: var(--accent); }
   // ← / → keys (when you're not typing)
   document.addEventListener("keydown", e => {
     if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.metaKey || e.ctrlKey || e.altKey || modalOpen()) return;
-    if (e.target.closest?.("input, textarea, select, [contenteditable], .pickmenu, .trendsvg")) return;
+    if (e.target.closest?.("input, textarea, select, [contenteditable], .pickmenu, .trendsvg, .tabbar")) return;
     e.preventDefault(); goPeriod(e.key === "ArrowRight" ? 1 : -1);
   });
 
@@ -1843,10 +1899,11 @@ h1 { color: var(--accent); }
       if (info?.income) c.append(el("span", { className: "cinc", title: "Income" }));
       c.setAttribute("aria-label", `${d} ${first.toLocaleDateString(undefined, { month: "long" })}: ${info?.spent ? "spent " + fmt(info.spent) : "no spending"}${info?.income ? ", income " + fmt(info.income) : ""}`);
       c.addEventListener("click", () => {
-        if (state.period !== "month" || !state.anchor.startsWith(key.slice(0, 7))) { state.period = "month"; state.anchor = key; render(); }
+        if (!state.entries.some(e => e.date === key)) { $("calInfo").textContent = `Nothing logged on ${d} ${first.toLocaleDateString(undefined, { month: "short" })}.`; return; }
+        if (state.period !== "month" || !state.anchor.startsWith(key.slice(0, 7))) { state.period = "month"; state.anchor = key; }
+        showTab("home", { scroll: false });   // the entries list lives on Home
         const target = document.querySelector(`.day[data-date="${key}"]`);
         if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
-        else { $("calInfo").textContent = `Nothing logged on ${d} ${first.toLocaleDateString(undefined, { month: "short" })}.`; }
       });
       cells.push(c);
     }
